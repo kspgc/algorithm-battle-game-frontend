@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dv4rvtedtj02f"]
+
+[ext_resource type="Texture2D" uid="uid://c5rvi783lbcgv" path="res://asset/100格.png" id="1_xx2hs"]
+
+[node name="grid" type="Sprite2D" unique_id=1625294724]
+z_index = -1000
+position = Vector2(50, 50)
+texture = ExtResource("1_xx2hs")

@@ -13,11 +13,11 @@ config_version=5
 config/name="algorithm-battle-game-frontend"
 run/main_scene="uid://nepmqqok32jw"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
 
 [autoload]
 
 GameData="*uid://b02r21h2cvsld"
-GameManager="*uid://ynrxxllciqbe"
 Utils="*uid://dbstvo57d2qbi"
 
 [display]

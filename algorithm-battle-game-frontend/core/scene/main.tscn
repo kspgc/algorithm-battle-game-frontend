@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://nepmqqok32jw"]
+
+[ext_resource type="PackedScene" uid="uid://do2luylqlhpln" path="res://entity/Board/board.tscn" id="1_18nep"]
+[ext_resource type="Script" uid="uid://ynrxxllciqbe" path="res://core/src/GameManager.gd" id="1_pi73v"]
+
+[node name="Main" type="Node2D" unique_id=800568867]
+script = ExtResource("1_pi73v")
+
+[node name="Board" parent="." unique_id=903210050 instance=ExtResource("1_18nep")]
