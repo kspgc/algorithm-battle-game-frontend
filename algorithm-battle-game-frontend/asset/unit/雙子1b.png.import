@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5rvi783lbcgv"
-path="res://.godot/imported/100格.png-5aa23da8a91befd3cad96a4ae0abbcc1.ctex"
+uid="uid://6tr6fxfyblnc"
+path="res://.godot/imported/雙子1b.png-2bd28ec0d76e474a8c4ce5e3029f2ec5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/100格.png"
-dest_files=["res://.godot/imported/100格.png-5aa23da8a91befd3cad96a4ae0abbcc1.ctex"]
+source_file="res://asset/unit/雙子1b.png"
+dest_files=["res://.godot/imported/雙子1b.png-2bd28ec0d76e474a8c4ce5e3029f2ec5.ctex"]
 
 [params]
 

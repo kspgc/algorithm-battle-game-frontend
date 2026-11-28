@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6wrcctaxhf4m"
-path="res://.godot/imported/100框.png-7373abef09696f3fb7bb0cf09d1eac3b.ctex"
+uid="uid://cxdsl4soibwsg"
+path="res://.godot/imported/雙子0r.png-dd3f72b086caa7de7b6261cb349322ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/100框.png"
-dest_files=["res://.godot/imported/100框.png-7373abef09696f3fb7bb0cf09d1eac3b.ctex"]
+source_file="res://asset/unit/雙子0r.png"
+dest_files=["res://.godot/imported/雙子0r.png-dd3f72b086caa7de7b6261cb349322ff.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6tr6fxfyblnc"
-path="res://.godot/imported/雙子1b.png-536e3712971aa31db67c7fcb436e39df.ctex"
+uid="uid://dem6et0hjhge3"
+path="res://.godot/imported/槍兵b.png-bda69f5b296acdda2215182b5a76cd61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/雙子1b.png"
-dest_files=["res://.godot/imported/雙子1b.png-536e3712971aa31db67c7fcb436e39df.ctex"]
+source_file="res://asset/unit/槍兵b.png"
+dest_files=["res://.godot/imported/槍兵b.png-bda69f5b296acdda2215182b5a76cd61.ctex"]
 
 [params]
 

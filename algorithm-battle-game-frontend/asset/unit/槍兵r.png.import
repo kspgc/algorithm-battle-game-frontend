@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgijalt1klfh2"
-path="res://.godot/imported/坦克b.png-7b729cde8405eca9b9732ceaed372dab.ctex"
+uid="uid://bs5ud6fsisrqi"
+path="res://.godot/imported/槍兵r.png-9518ff5e527445dd3c78108d12f31178.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/坦克b.png"
-dest_files=["res://.godot/imported/坦克b.png-7b729cde8405eca9b9732ceaed372dab.ctex"]
+source_file="res://asset/unit/槍兵r.png"
+dest_files=["res://.godot/imported/槍兵r.png-9518ff5e527445dd3c78108d12f31178.ctex"]
 
 [params]
 

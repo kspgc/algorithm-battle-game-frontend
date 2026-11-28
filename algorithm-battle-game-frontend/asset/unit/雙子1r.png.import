@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db55w6xr5ouva"
-path="res://.godot/imported/盜賊r.png-fe90a2f201572ce3e0053982070c4183.ctex"
+uid="uid://qmm7a2j7wtod"
+path="res://.godot/imported/雙子1r.png-94a1c103098f648a07d66b0dfe6e6e77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/盜賊r.png"
-dest_files=["res://.godot/imported/盜賊r.png-fe90a2f201572ce3e0053982070c4183.ctex"]
+source_file="res://asset/unit/雙子1r.png"
+dest_files=["res://.godot/imported/雙子1r.png-94a1c103098f648a07d66b0dfe6e6e77.ctex"]
 
 [params]
 
