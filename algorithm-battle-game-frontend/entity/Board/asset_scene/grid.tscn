@@ -4,5 +4,4 @@
 
 [node name="grid" type="Sprite2D" unique_id=1625294724]
 z_index = -1000
-position = Vector2(50, 50)
 texture = ExtResource("1_xx2hs")

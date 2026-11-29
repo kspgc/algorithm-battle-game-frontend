@@ -4,5 +4,4 @@
 
 [node name="frame" type="Sprite2D" unique_id=172108441]
 z_index = -1001
-position = Vector2(50, 50)
 texture = ExtResource("1_53btx")
