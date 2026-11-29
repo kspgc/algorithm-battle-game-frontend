@@ -1,14 +1,10 @@
 extends Node
 
 @onready var board = $Board
+@onready var unit_manager = $UnitManager
+
 
 func _ready() -> void:
 	await get_tree().process_frame
 	board.init()
-	start_replay()
-
-func start_replay() -> void:
-	pass
-
-func _process(delta: float) -> void:
-	pass
+	unit_manager.start_replay()

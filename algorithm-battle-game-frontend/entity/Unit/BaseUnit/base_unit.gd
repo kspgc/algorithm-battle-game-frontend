@@ -9,6 +9,7 @@ func init(type: String, init_pos: Vector2i) -> void:
 	board_pos = init_pos
 	var pos = Utils.grid_to_world_pos(board_pos)
 	self.global_position = pos
+	_set_texture()
 
 func move(pos_diff: Vector2i) -> void:
 	var tar_board_pos = board_pos + pos_diff
