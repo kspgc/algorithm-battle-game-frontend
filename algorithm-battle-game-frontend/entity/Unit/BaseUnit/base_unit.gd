@@ -1,5 +1,7 @@
 extends Sprite2D
 
+@onready var Health = $Health
+
 var unit_type: String
 var health: int = 3
 var board_pos: Vector2i
@@ -10,6 +12,7 @@ func init(type: String, init_pos: Vector2i) -> void:
 	var pos = Utils.grid_to_world_pos(board_pos)
 	self.global_position = pos
 	_set_texture()
+	Health.init()
 
 func move(pos_diff: Vector2i) -> void:
 	var tar_board_pos = board_pos + pos_diff

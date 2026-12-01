@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://d0eed5othf3yo"]
 
 [ext_resource type="Script" uid="uid://fnvtbhfg2a18" path="res://entity/Unit/BaseUnit/base_unit.gd" id="1_jt551"]
+[ext_resource type="Script" uid="uid://bknpfjoeup8wl" path="res://entity/Unit/BaseUnit/health.gd" id="2_7gfyv"]
 
 [node name="BaseUnit" type="Sprite2D" unique_id=1118963739]
 script = ExtResource("1_jt551")
+
+[node name="Health" type="Node2D" parent="." unique_id=1703734981]
+script = ExtResource("2_7gfyv")
