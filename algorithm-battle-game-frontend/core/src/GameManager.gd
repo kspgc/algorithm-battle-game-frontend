@@ -50,6 +50,11 @@ var replay_data: Dictionary = {
 				"action": "move",
 				"direct": "down"
 			},
+			{
+				"unit": "雙子1r",
+				"action": "die",
+				"direct": null
+			},
 		],
 		[
 			{

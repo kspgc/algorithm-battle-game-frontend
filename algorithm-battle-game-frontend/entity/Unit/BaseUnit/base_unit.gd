@@ -23,6 +23,9 @@ func move(pos_diff: Vector2i) -> void:
 func hurt() -> void:
 	Health.hurt()
 
+func die() -> void:
+	queue_free()
+
 func _set_texture() -> void:
 	var text_path = "res://asset/unit/%s.png" % unit_type
 	if !ResourceLoader.exists(text_path):

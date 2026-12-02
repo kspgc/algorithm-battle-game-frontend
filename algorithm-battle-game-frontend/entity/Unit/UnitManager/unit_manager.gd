@@ -22,16 +22,22 @@ func _do_action(action: Dictionary) -> void:
 			_do_move(action)
 		"hurt":
 			_do_hurt(action)
-
-func _do_hurt(action: Dictionary) -> void:
-	var unit = _get_unit(action["unit"])
-	unit.hurt()
+		"die":
+			_do_die(action)
 
 func _do_move(action: Dictionary) -> void:
 	var unit = _get_unit(action["unit"])
 	var direct = action["direct"]
 	var pos_diff: Vector2i = Utils.string_direct_to_vector2i(direct)
 	unit.move(pos_diff)
+
+func _do_hurt(action: Dictionary) -> void:
+	var unit = _get_unit(action["unit"])
+	unit.hurt()
+
+func _do_die(action: Dictionary) -> void:
+	var unit = _get_unit(action["unit"])
+	unit.die()
 
 func _init_unit(init_units: Dictionary):
 	for i in range(3):
