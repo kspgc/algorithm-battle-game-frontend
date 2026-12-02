@@ -13,8 +13,8 @@ var replay_data: Dictionary = {
 				"坦克"
 			],
 			"r": [
-				"雙子",
 				"槍兵",
+				"雙子",
 				"坦克"
 			]
 		}
