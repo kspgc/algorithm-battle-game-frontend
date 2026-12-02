@@ -22,6 +22,11 @@ var replay_data: Dictionary = {
 	"log":[
 		[
 			{
+				"unit": "雙子0b",
+				"action": "move",
+				"direct": "right"
+			},
+			{
 				"unit": "坦克b",
 				"action": "move",
 				"direct": "right"
@@ -32,6 +37,11 @@ var replay_data: Dictionary = {
 				"unit": "坦克b",
 				"action": "move",
 				"direct": "up"
+			},
+			{
+				"unit": "坦克r",
+				"action": "hurt",
+				"direct": null
 			},
 		],
 		[

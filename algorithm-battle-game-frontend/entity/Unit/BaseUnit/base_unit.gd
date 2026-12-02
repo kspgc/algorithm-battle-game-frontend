@@ -19,6 +19,9 @@ func move(pos_diff: Vector2i) -> void:
 	var tar_pos = Utils.grid_to_world_pos(board_pos)
 	var tween = create_tween()
 	tween.tween_property(self, "position", tar_pos, GameData.game_speed)
+	
+func hurt() -> void:
+	Health.hurt()
 
 func _set_texture() -> void:
 	var text_path = "res://asset/unit/%s.png" % unit_type
