@@ -18,10 +18,41 @@ var replay_data: Dictionary = {
 				"坦克"
 			]
 		}
-	}
+	},
+	"log":[
+		[
+			{
+				"unit": "坦克b",
+				"action": "move",
+				"direct": "right"
+			},
+		],
+		[
+			{
+				"unit": "坦克b",
+				"action": "move",
+				"direct": "up"
+			},
+		],
+		[
+			{
+				"unit": "坦克b",
+				"action": "move",
+				"direct": "down"
+			},
+		],
+		[
+			{
+				"unit": "坦克b",
+				"action": "move",
+				"direct": "left"
+			},
+		],
+	]
 }
 
 func _ready() -> void:
 	await get_tree().process_frame
 	board.init()
-	unit_manager.start_replay(replay_data)
+	unit_manager.set_data(replay_data)
+	unit_manager.start_replay()

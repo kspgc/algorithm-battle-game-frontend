@@ -15,8 +15,8 @@ func init(type: String, init_pos: Vector2i) -> void:
 	Health.init()
 
 func move(pos_diff: Vector2i) -> void:
-	var tar_board_pos = board_pos + pos_diff
-	var tar_pos = Utils.grid_to_world_pos(tar_board_pos)
+	board_pos += pos_diff
+	var tar_pos = Utils.grid_to_world_pos(board_pos)
 	var tween = create_tween()
 	tween.tween_property(self, "position", tar_pos, GameData.game_speed)
 
