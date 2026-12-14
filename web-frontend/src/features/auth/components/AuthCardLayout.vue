@@ -1,6 +1,7 @@
 <script setup lang="ts">
 interface Props {
   title: string
+  subtitle?: string
   footerPrompt: string
   footerLinkText: string
   footerLinkTo: string
@@ -12,12 +13,18 @@ defineProps<Props>()
 <template>
   <main class="auth-container">
     <div class="auth-box">
+      <nav class="auth-nav">
+        <RouterLink to="/" class="back-link">← HOME</RouterLink>
+      </nav>
+
       <header class="auth-header">
-        <RouterLink to="/" class="back-link">&lt; HOME</RouterLink>
         <h1 class="auth-title">{{ title }}</h1>
+        <p v-if="subtitle" class="auth-subtitle">{{ subtitle }}</p>
       </header>
 
-      <slot />
+      <div class="auth-body">
+        <slot />
+      </div>
 
       <footer class="auth-footer">
         <span>{{ footerPrompt }}</span>
@@ -35,54 +42,78 @@ defineProps<Props>()
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .auth-box {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   padding: 2.5rem;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-secondary);
 }
 
-.auth-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
+.auth-nav {
+  margin-bottom: 1.75rem;
 }
 
 .back-link {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   color: var(--text-secondary);
   text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .back-link:hover {
   color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.auth-header {
+  margin-bottom: 2rem;
 }
 
 .auth-title {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
-  letter-spacing: 0.1em;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.auth-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.5rem 0 0 0;
 }
 
 .auth-footer {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
+  margin-top: 2rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
 .switch-link {
-  font-family: var(--font-mono);
   color: var(--text-primary);
-  text-decoration: underline;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--text-secondary);
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.switch-link:hover {
+  border-bottom-color: var(--text-primary);
+  opacity: 0.8;
 }
 </style>

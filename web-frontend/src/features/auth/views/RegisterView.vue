@@ -7,7 +7,7 @@ import RegisterForm from '../components/RegisterForm.vue'
   <AuthCardLayout
     title="REGISTER"
     footer-prompt="已經有帳號？"
-    footer-link-text="返回登入 (LOGIN)"
+    footer-link-text="返回登入"
     footer-link-to="/login"
   >
     <RegisterForm />

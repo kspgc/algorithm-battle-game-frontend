@@ -7,7 +7,7 @@ import LoginForm from '../components/LoginForm.vue'
   <AuthCardLayout
     title="LOGIN"
     footer-prompt="還沒有帳號？"
-    footer-link-text="前往註冊 (REGISTER)"
+    footer-link-text="前往註冊"
     footer-link-to="/register"
   >
     <LoginForm />

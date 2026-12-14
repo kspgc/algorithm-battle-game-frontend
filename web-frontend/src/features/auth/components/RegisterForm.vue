@@ -21,11 +21,11 @@ const handleSubmit = async () => {
 
   const trimmedName = userName.value.trim()
   if (!USERNAME_REGEX.test(trimmedName)) {
-    errorMessage.value = '帳號長度需為 3–20 碼，且僅允許英數字與底線 (_)'
+    errorMessage.value = '帳號需為 3–20 碼英數字或底線 (_)'
     return
   }
   if (password.value.length < 8 || password.value.length > 128) {
-    errorMessage.value = '密碼長度需為 8–128 碼'
+    errorMessage.value = '密碼長度需介於 8–128 碼'
     return
   }
   if (password.value !== confirmPassword.value) {
@@ -65,7 +65,7 @@ const handleSubmit = async () => {
       id="reg-username"
       v-model="userName"
       label="USERNAME"
-      placeholder="3-20 碼英數字或底線"
+      placeholder="3–20 chars (a-z, 0-9, _)"
       autocomplete="username"
       required
       autofocus
@@ -77,7 +77,7 @@ const handleSubmit = async () => {
       v-model="password"
       type="password"
       label="PASSWORD"
-      placeholder="至少 8 碼密碼"
+      placeholder="Min. 8 characters"
       autocomplete="new-password"
       required
       :disabled="isLoading"
@@ -88,7 +88,7 @@ const handleSubmit = async () => {
       v-model="confirmPassword"
       type="password"
       label="CONFIRM PASSWORD"
-      placeholder="再次輸入密碼"
+      placeholder="Re-enter password"
       autocomplete="new-password"
       required
       :disabled="isLoading"
