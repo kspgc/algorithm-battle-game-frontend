@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { authApi } from '@/features/auth/api'
 import { useAuthStore } from '@/shared/stores/auth'
 import BaseForm from '@/shared/components/BaseForm.vue'
@@ -21,18 +21,19 @@ watch(
 
 const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
 
+const isUnchanged = computed(() => {
+  const trimmed = newUsername.value.trim()
+  return !trimmed || trimmed === authStore.user?.user_name
+})
+
 const handleSubmit = async () => {
-  if (isLoading.value) return
+  if (isLoading.value || isUnchanged.value) return
   errorMessage.value = ''
   successMessage.value = ''
 
   const trimmed = newUsername.value.trim()
   if (!USERNAME_REGEX.test(trimmed)) {
-    errorMessage.value = '名稱長度需為 3-20 碼，僅允許英數字與底線 (_)'
-    return
-  }
-  if (trimmed === authStore.user?.user_name) {
-    errorMessage.value = '新名稱與目前名稱相同'
+    errorMessage.value = '帳號需為 3-20 碼英數字或底線 (_)'
     return
   }
 
@@ -42,7 +43,7 @@ const handleSubmit = async () => {
     authStore.updateUser(updated)
     successMessage.value = '使用者名稱已更新'
   } catch (err) {
-    errorMessage.value = err instanceof Error ? err.message : '更新名稱失敗'
+    errorMessage.value = err instanceof Error ? err.message : '更新名稱失敗，請稍後再試'
   } finally {
     isLoading.value = false
   }
@@ -62,23 +63,9 @@ const handleSubmit = async () => {
       id="new-username"
       v-model="newUsername"
       label="USERNAME"
-      placeholder="3-20 碼英數字或底線"
+      placeholder="3-20 chars (a-z, 0-9, _)"
       required
       :disabled="isLoading"
     />
-
-    <template #button-content>
-      <span class="btn-inner">
-        UPDATE USERNAME
-      </span>
-    </template>
   </BaseForm>
 </template>
-
-<style scoped>
-.btn-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-</style>

@@ -20,7 +20,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <BasePanel title="PROFILE" :icon="User">
+  <BasePanel title="PROFILE">
     <UserMetaCard v-if="authStore.user" :user="authStore.user" />
     <UpdateUsernameForm />
   </BasePanel>

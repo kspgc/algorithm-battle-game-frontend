@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { KeyRound } from 'lucide-vue-next'
 import { authApi } from '@/features/auth/api'
 import BasePanel from '@/shared/components/BasePanel.vue'
 import BaseForm from '@/shared/components/BaseForm.vue'
@@ -19,7 +18,7 @@ const handleSubmit = async () => {
   successMessage.value = ''
 
   if (newPassword.value.length < 8 || newPassword.value.length > 128) {
-    errorMessage.value = '新密碼長度需為 8-128 碼'
+    errorMessage.value = '新密碼長度需介於 8–128 碼'
     return
   }
   if (oldPassword.value === newPassword.value) {
@@ -39,7 +38,7 @@ const handleSubmit = async () => {
     newPassword.value = ''
     confirmPassword.value = ''
   } catch (err) {
-    errorMessage.value = err instanceof Error ? err.message : '修改密碼失敗'
+    errorMessage.value = err instanceof Error ? err.message : '修改密碼失敗，請稍後再試'
   } finally {
     isLoading.value = false
   }
@@ -47,7 +46,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <BasePanel title="SECURITY" :icon="KeyRound">
+  <BasePanel title="SECURITY">
     <BaseForm
       submit-text="CHANGE PASSWORD"
       loading-text="UPDATING..."
@@ -61,7 +60,7 @@ const handleSubmit = async () => {
         v-model="oldPassword"
         type="password"
         label="OLD PASSWORD"
-        placeholder="輸入目前密碼"
+        placeholder="Current password"
         autocomplete="current-password"
         required
         :disabled="isLoading"
@@ -71,7 +70,7 @@ const handleSubmit = async () => {
         v-model="newPassword"
         type="password"
         label="NEW PASSWORD"
-        placeholder="8-128 碼新密碼"
+        placeholder="Min. 8 characters"
         autocomplete="new-password"
         required
         :disabled="isLoading"
@@ -81,7 +80,7 @@ const handleSubmit = async () => {
         v-model="confirmPassword"
         type="password"
         label="CONFIRM NEW PASSWORD"
-        placeholder="再次輸入新密碼"
+        placeholder="Re-enter new password"
         autocomplete="new-password"
         required
         :disabled="isLoading"
