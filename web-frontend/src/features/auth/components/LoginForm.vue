@@ -3,9 +3,8 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { authApi } from '../api'
 import { useAuthStore } from '@/shared/stores/auth'
-import BaseButton from '@/shared/components/BaseButton.vue'
+import BaseForm from '@/shared/components/BaseForm.vue'
 import BaseInput from '@/shared/components/BaseInput.vue'
-import StatusBanner from '@/shared/components/StatusBanner.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -50,10 +49,15 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <form class="auth-form" @submit.prevent="handleSubmit">
-    <StatusBanner type="info" :message="infoMessage" />
-    <StatusBanner type="error" :message="errorMessage" />
-
+  <BaseForm
+    submit-text="LOGIN"
+    loading-text="LOGGING IN..."
+    :button-block="true"
+    :loading="isLoading"
+    :error-message="errorMessage"
+    :info-message="infoMessage"
+    @submit="handleSubmit"
+  >
     <BaseInput
       id="login-username"
       v-model="userName"
@@ -76,27 +80,5 @@ const handleSubmit = async () => {
       :autofocus="Boolean(userName)"
       :disabled="isLoading"
     />
-
-    <BaseButton
-      type="submit"
-      block
-      :loading="isLoading"
-      loading-text="LOGGING IN..."
-      class="submit-btn"
-    >
-      LOGIN
-    </BaseButton>
-  </form>
+  </BaseForm>
 </template>
-
-<style scoped>
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.submit-btn {
-  margin-top: 0.5rem;
-}
-</style>

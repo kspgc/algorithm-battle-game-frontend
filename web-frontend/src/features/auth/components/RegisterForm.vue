@@ -2,9 +2,8 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { authApi } from '../api'
-import BaseButton from '@/shared/components/BaseButton.vue'
+import BaseForm from '@/shared/components/BaseForm.vue'
 import BaseInput from '@/shared/components/BaseInput.vue'
-import StatusBanner from '@/shared/components/StatusBanner.vue'
 
 const router = useRouter()
 
@@ -21,7 +20,6 @@ const handleSubmit = async () => {
   errorMessage.value = ''
 
   const trimmedName = userName.value.trim()
-
   if (!USERNAME_REGEX.test(trimmedName)) {
     errorMessage.value = '帳號長度需為 3–20 碼，且僅允許英數字與底線 (_)'
     return
@@ -55,9 +53,14 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <form class="auth-form" @submit.prevent="handleSubmit">
-    <StatusBanner type="error" :message="errorMessage" />
-
+  <BaseForm
+    submit-text="REGISTER"
+    loading-text="CREATING..."
+    :button-block="true"
+    :loading="isLoading"
+    :error-message="errorMessage"
+    @submit="handleSubmit"
+  >
     <BaseInput
       id="reg-username"
       v-model="userName"
@@ -90,27 +93,5 @@ const handleSubmit = async () => {
       required
       :disabled="isLoading"
     />
-
-    <BaseButton
-      type="submit"
-      block
-      :loading="isLoading"
-      loading-text="CREATING..."
-      class="submit-btn"
-    >
-      REGISTER
-    </BaseButton>
-  </form>
+  </BaseForm>
 </template>
-
-<style scoped>
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.submit-btn {
-  margin-top: 0.5rem;
-}
-</style>
