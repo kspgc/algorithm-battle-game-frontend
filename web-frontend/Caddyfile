@@ -1,0 +1,30 @@
+:80 {
+    encode gzip
+
+    header {
+        Cross-Origin-Opener-Policy "same-origin"
+        Cross-Origin-Embedder-Policy "require-corp"
+    }
+
+    handle /api/* {
+        reverse_proxy http://battle-platform-service:8000
+    }
+
+    handle /docs* {
+        reverse_proxy http://battle-platform-service:8000
+    }
+
+    handle /redoc* {
+        reverse_proxy http://battle-platform-service:8000
+    }
+
+    handle /openapi.json* {
+        reverse_proxy http://battle-platform-service:8000
+    }
+
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
