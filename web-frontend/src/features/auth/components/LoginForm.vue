@@ -16,6 +16,8 @@ const isLoading = ref(false)
 const errorMessage = ref('')
 const infoMessage = ref('')
 
+const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
+
 onMounted(() => {
   if (route.query.registered === '1') {
     infoMessage.value = '註冊成功，請輸入密碼登入'
@@ -29,11 +31,29 @@ const handleSubmit = async () => {
   if (isLoading.value) return
   errorMessage.value = ''
   infoMessage.value = ''
-  isLoading.value = true
 
+  const trimmedName = userName.value.trim()
+  if (!trimmedName) {
+    errorMessage.value = '請輸入使用者名稱'
+    return
+  }
+  if (!USERNAME_REGEX.test(trimmedName)) {
+    errorMessage.value = '帳號格式不符（需為 3-20 碼英數字或底線）'
+    return
+  }
+  if (!password.value) {
+    errorMessage.value = '請輸入密碼'
+    return
+  }
+  if (password.value.length < 8 || password.value.length > 128) {
+    errorMessage.value = '密碼長度需介於 8-128 碼'
+    return
+  }
+
+  isLoading.value = true
   try {
     const res = await authApi.login({
-      user_name: userName.value.trim(),
+      user_name: trimmedName,
       password: password.value,
     })
     authStore.setAuth(res.access_token, res.user)
@@ -62,7 +82,7 @@ const handleSubmit = async () => {
       id="login-username"
       v-model="userName"
       label="USERNAME"
-      placeholder="3-20 碼英數字或底線"
+      placeholder="3–20 chars (a-z, 0-9, _)"
       autocomplete="username"
       required
       :autofocus="!userName"
@@ -74,7 +94,7 @@ const handleSubmit = async () => {
       v-model="password"
       type="password"
       label="PASSWORD"
-      placeholder="8-128 碼密碼"
+      placeholder="Min. 8 characters"
       autocomplete="current-password"
       required
       :autofocus="Boolean(userName)"
