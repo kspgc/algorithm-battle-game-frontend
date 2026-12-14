@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+import { Eye, EyeOff } from 'lucide-vue-next'
+
 interface Props {
   id: string
   label: string
@@ -10,7 +13,7 @@ interface Props {
   autocomplete?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   type: 'text',
   placeholder: '',
   required: false,
@@ -19,21 +22,45 @@ withDefaults(defineProps<Props>(), {
 })
 
 const modelValue = defineModel<string>({ required: true })
+
+const isPasswordVisible = ref(false)
+const isPasswordField = computed(() => props.type === 'password')
+
+const inputType = computed(() => {
+  if (!isPasswordField.value) return props.type
+  return isPasswordVisible.value ? 'text' : 'password'
+})
 </script>
 
 <template>
   <div class="field">
     <label :for="id">{{ label }}</label>
-    <input
-      :id="id"
-      v-model="modelValue"
-      :type="type"
-      :placeholder="placeholder"
-      :required="required"
-      :autofocus="autofocus"
-      :disabled="disabled"
-      :autocomplete="autocomplete"
-    />
+    <div class="input-wrapper">
+      <input
+        :id="id"
+        v-model="modelValue"
+        :type="inputType"
+        :placeholder="placeholder"
+        :required="required"
+        :autofocus="autofocus"
+        :disabled="disabled"
+        :autocomplete="autocomplete"
+        :class="{ 'has-toggle': isPasswordField }"
+      />
+      <button
+        v-if="isPasswordField"
+        type="button"
+        class="toggle-btn"
+        tabindex="-1"
+        :disabled="disabled"
+        :title="isPasswordVisible ? '隱藏密碼' : '顯示密碼'"
+        :aria-label="isPasswordVisible ? '隱藏密碼' : '顯示密碼'"
+        @click="isPasswordVisible = !isPasswordVisible"
+      >
+        <EyeOff v-if="isPasswordVisible" :size="18" :stroke-width="1.75" />
+        <Eye v-else :size="18" :stroke-width="1.75" />
+      </button>
+    </div>
   </div>
 </template>
 
@@ -51,7 +78,14 @@ const modelValue = defineModel<string>({ required: true })
   color: var(--text-secondary);
 }
 
-.field input {
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
   padding: 0.75rem 0.85rem;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
@@ -62,12 +96,38 @@ const modelValue = defineModel<string>({ required: true })
   transition: border-color 0.15s ease;
 }
 
-.field input:focus {
+.input-wrapper input.has-toggle {
+  padding-right: 2.75rem;
+}
+
+.input-wrapper input:focus {
   border-color: var(--text-primary);
 }
 
-.field input:disabled {
+.input-wrapper input:disabled {
   opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.toggle-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.toggle-btn:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 </style>
