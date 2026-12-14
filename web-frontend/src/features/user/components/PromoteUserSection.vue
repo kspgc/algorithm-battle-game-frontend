@@ -36,7 +36,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <BasePanel title="ADMIN // 權限提升 (PROMOTE TO OPERATOR)" :icon="ShieldAlert">
+  <BasePanel title="ADMIN" :icon="ShieldAlert">
     <BaseForm
       submit-text="PROMOTE USER"
       loading-text="PROCESSING..."

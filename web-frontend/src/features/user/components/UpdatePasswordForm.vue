@@ -47,7 +47,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <BasePanel title="SECURITY // 修改密碼" :icon="KeyRound">
+  <BasePanel title="SECURITY" :icon="KeyRound">
     <BaseForm
       submit-text="CHANGE PASSWORD"
       loading-text="UPDATING..."
