@@ -6,7 +6,7 @@ import BasePanel from '@/shared/components/BasePanel.vue'
 import BaseForm from '@/shared/components/BaseForm.vue'
 import BaseInput from '@/shared/components/BaseInput.vue'
 
-const targetUserId = ref('')
+const targetUserId = ref<string | number>('')
 const isLoading = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
@@ -16,8 +16,10 @@ const handleSubmit = async () => {
   errorMessage.value = ''
   successMessage.value = ''
 
-  const idNum = Number(targetUserId.value.trim())
-  if (!Number.isInteger(idNum) || idNum <= 0) {
+  const rawValue = String(targetUserId.value ?? '').trim()
+  const idNum = Number(rawValue)
+
+  if (!rawValue || !Number.isInteger(idNum) || idNum <= 0) {
     errorMessage.value = '請輸入有效的正整數 User ID'
     return
   }

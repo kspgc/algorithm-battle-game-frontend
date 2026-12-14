@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
 })
 
-const modelValue = defineModel<string>({ required: true })
+const modelValue = defineModel<string | number>({ required: true })
 
 const isPasswordVisible = ref(false)
 const isPasswordField = computed(() => props.type === 'password')
