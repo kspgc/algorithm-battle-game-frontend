@@ -89,15 +89,25 @@ const inputType = computed(() => {
   padding: 0.75rem 0.85rem;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
+  border-radius: 0;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   outline: none;
   transition: border-color 0.15s ease;
 }
 
+.input-wrapper input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.55;
+}
+
 .input-wrapper input.has-toggle {
   padding-right: 2.75rem;
+}
+
+.input-wrapper input:hover:not(:disabled):not(:focus) {
+  border-color: var(--text-secondary);
 }
 
 .input-wrapper input:focus {
@@ -105,7 +115,7 @@ const inputType = computed(() => {
 }
 
 .input-wrapper input:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -120,6 +130,7 @@ const inputType = computed(() => {
   border: none;
   color: var(--text-secondary);
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
 .toggle-btn:hover:not(:disabled) {

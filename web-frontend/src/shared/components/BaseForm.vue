@@ -27,7 +27,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <form class="base-form" @submit.prevent="emit('submit')">
+  <form class="base-form" novalidate @submit.prevent="emit('submit')">
     <StatusBanner type="error" :message="errorMessage" />
     <StatusBanner type="info" :message="infoMessage" />
 
@@ -51,13 +51,13 @@ const emit = defineEmits<{
 .base-form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
 }
 
 .form-actions.is-block {

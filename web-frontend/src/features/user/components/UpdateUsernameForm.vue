@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { authApi } from '@/features/auth/api'
 import { useAuthStore } from '@/shared/stores/auth'
 import BaseForm from '@/shared/components/BaseForm.vue'
@@ -21,19 +21,18 @@ watch(
 
 const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
 
-const isUnchanged = computed(() => {
-  const trimmed = newUsername.value.trim()
-  return !trimmed || trimmed === authStore.user?.user_name
-})
-
 const handleSubmit = async () => {
-  if (isLoading.value || isUnchanged.value) return
+  if (isLoading.value) return
   errorMessage.value = ''
   successMessage.value = ''
 
   const trimmed = newUsername.value.trim()
   if (!USERNAME_REGEX.test(trimmed)) {
     errorMessage.value = '帳號需為 3-20 碼英數字或底線 (_)'
+    return
+  }
+  if (trimmed === authStore.user?.user_name) {
+    errorMessage.value = '新名稱與目前名稱相同'
     return
   }
 

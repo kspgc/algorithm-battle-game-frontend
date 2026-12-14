@@ -32,14 +32,19 @@ withDefaults(defineProps<Props>(), {
 
 <style scoped>
 .base-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   padding: 0.85rem 1.75rem;
   border: 1px solid var(--text-primary);
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 }
 
 .variant-primary {
@@ -62,16 +67,22 @@ withDefaults(defineProps<Props>(), {
   border-color: var(--text-primary);
 }
 
+.base-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 .is-block {
+  display: flex;
   width: 100%;
 }
 
 .base-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
 .is-loading {
+  opacity: 0.75;
   cursor: wait;
 }
 </style>

@@ -30,14 +30,15 @@ defineProps<Props>()
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.75rem;
+  color: var(--text-primary);
 }
 
 .panel-header h2 {
   font-family: var(--font-mono);
   font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
+  margin: 0;
 }
 </style>
