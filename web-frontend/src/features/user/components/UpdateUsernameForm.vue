@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { Check } from 'lucide-vue-next'
 import { authApi } from '@/features/auth/api'
 import { useAuthStore } from '@/shared/stores/auth'
 import BaseForm from '@/shared/components/BaseForm.vue'
@@ -29,7 +28,7 @@ const handleSubmit = async () => {
 
   const trimmed = newUsername.value.trim()
   if (!USERNAME_REGEX.test(trimmed)) {
-    errorMessage.value = '名稱長度需為 3–20 碼，僅允許英數字與底線 (_)'
+    errorMessage.value = '名稱長度需為 3-20 碼，僅允許英數字與底線 (_)'
     return
   }
   if (trimmed === authStore.user?.user_name) {
@@ -70,7 +69,6 @@ const handleSubmit = async () => {
 
     <template #button-content>
       <span class="btn-inner">
-        <Check :size="16" :stroke-width="2" />
         UPDATE USERNAME
       </span>
     </template>
