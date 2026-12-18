@@ -109,7 +109,7 @@ const handleSubmit = () => {
       id="bot-source-code"
       v-model="sourceCode"
       label="SOURCE CODE"
-      placeholder="Write your bot here..."
+      placeholder="paste your bot src here..."
       :rows="16"
       :disabled="loading"
     >

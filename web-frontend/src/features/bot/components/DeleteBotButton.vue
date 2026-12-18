@@ -15,7 +15,6 @@ const emit = defineEmits<{
 }>()
 
 const CONFIRM_ARM_DELAY_MS = 300
-
 const isConfirming = ref(false)
 const isDeleting = ref(false)
 const isConfirmArmed = ref(false)
@@ -64,9 +63,6 @@ onUnmounted(clearArmTimer)
 <template>
   <div class="delete-action">
     <template v-if="isConfirming">
-      <button type="button" class="cancel-btn" :disabled="isDeleting" @click="cancelConfirm">
-        NO
-      </button>
       <button
         type="button"
         class="confirm-btn"
@@ -74,6 +70,14 @@ onUnmounted(clearArmTimer)
         @click="handleConfirm"
       >
         {{ isDeleting ? '...' : 'YES' }}
+      </button>
+      <button
+        type="button"
+        class="cancel-btn"
+        :disabled="isDeleting"
+        @click="cancelConfirm"
+      >
+        NO
       </button>
       <span class="confirm-text">DELETE?</span>
     </template>
