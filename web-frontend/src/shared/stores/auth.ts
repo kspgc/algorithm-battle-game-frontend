@@ -26,16 +26,20 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.setItem('user', JSON.stringify(updatedUser))
   }
 
+  function clearAuth() {
+    token.value = null
+    user.value = null
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('user')
+  }
+
   async function logout() {
     try {
       await authApi.logout()
     } catch {
       // 網路失敗也須保證前端狀態有被清除
     } finally {
-      token.value = null
-      user.value = null
-      localStorage.removeItem('access_token')
-      localStorage.removeItem('user')
+      clearAuth()
     }
   }
 
@@ -47,6 +51,7 @@ export const useAuthStore = defineStore('auth', () => {
     isOperator,
     setAuth,
     updateUser,
+    clearAuth,
     logout,
   }
 })

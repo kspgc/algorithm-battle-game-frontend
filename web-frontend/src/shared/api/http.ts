@@ -30,6 +30,7 @@ export async function http<T>(endpoint: string, options: RequestInit = {}): Prom
     if (response.status === 401 && endpoint !== '/user/login') {
       localStorage.removeItem('access_token')
       localStorage.removeItem('user')
+      window.dispatchEvent(new CustomEvent('auth:unauthorized'))
     }
 
     const errorData = await response.json().catch(() => ({}))
