@@ -16,7 +16,19 @@ const route = useRoute()
 const router = useRouter()
 
 const matchId = String(route.params.id)
-const { match, error, isPolling, start } = useMatchPolling(matchId)
+const { match, error, isPolling, start, stop } = useMatchPolling(matchId)
+
+const isPending = computed(
+  () => match.value?.status === 'queued' || match.value?.status === 'running'
+)
+
+const togglePolling = () => {
+  if (isPolling.value) {
+    stop()
+  } else {
+    start()
+  }
+}
 
 const hasReplay = computed(
   () => match.value?.status === 'finished' && match.value.games.some((game) => game.has_replay)
@@ -42,6 +54,12 @@ onMounted(start)
 
 <template>
   <PageLayout title="MATCH DETAIL" back-to="/matches" back-text="BACK TO MATCHES" max-width="780px">
+    <template v-if="isPending" #actions>
+      <BaseButton variant="secondary" @click="togglePolling">
+        {{ isPolling ? 'STOP POLLING' : 'RESUME POLLING' }}
+      </BaseButton>
+    </template>
+
     <div v-if="!match && !error" class="state-text">LOADING...</div>
 
     <StatusBanner type="error" :message="error" />

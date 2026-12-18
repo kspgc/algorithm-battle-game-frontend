@@ -3,6 +3,7 @@ import { ApiError } from '@/shared/api/http'
 import { matchApi, type MatchDetail } from '../api'
 
 const TERMINAL_STATUSES = ['finished', 'failed']
+const MAX_CONSECUTIVE_FAILURES = 5
 
 export function useMatchPolling(matchId: string, intervalMs = 1500) {
   const match = ref<MatchDetail | null>(null)
@@ -11,6 +12,7 @@ export function useMatchPolling(matchId: string, intervalMs = 1500) {
 
   let timer: ReturnType<typeof setTimeout> | null = null
   let stopped = true
+  let consecutiveFailures = 0
 
   const clearTimer = () => {
     if (timer !== null) {
@@ -42,6 +44,7 @@ export function useMatchPolling(matchId: string, intervalMs = 1500) {
       if (stopped) return
       match.value = result
       error.value = ''
+      consecutiveFailures = 0
       if (TERMINAL_STATUSES.includes(result.status)) {
         stop()
         return
@@ -53,6 +56,12 @@ export function useMatchPolling(matchId: string, intervalMs = 1500) {
         stop()
         return
       }
+      consecutiveFailures += 1
+      if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+        error.value = `${error.value}（連續失敗 ${MAX_CONSECUTIVE_FAILURES} 次，已停止輪詢）`
+        stop()
+        return
+      }
     }
     schedule()
   }
@@ -60,6 +69,7 @@ export function useMatchPolling(matchId: string, intervalMs = 1500) {
   const start = () => {
     if (!stopped) return
     stopped = false
+    consecutiveFailures = 0
     void poll()
   }
 
