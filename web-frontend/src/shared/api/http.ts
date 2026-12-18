@@ -9,6 +9,18 @@ export class ApiError extends Error {
   }
 }
 
+function extractMessage(status: number, detail: unknown): string {
+  if (typeof detail === 'string' && detail) return detail
+  if (Array.isArray(detail) && detail.length > 0) {
+    const first = detail[0]
+    if (typeof first === 'object' && first !== null && 'msg' in first) {
+      const msg = (first as { msg: unknown }).msg
+      if (typeof msg === 'string' && msg) return msg
+    }
+  }
+  return `請求失敗 (${status})`
+}
+
 export async function http<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('access_token')
   const headers = new Headers(options.headers)
@@ -34,11 +46,7 @@ export async function http<T>(endpoint: string, options: RequestInit = {}): Prom
     }
 
     const errorData = await response.json().catch(() => ({}))
-    const message =
-      typeof errorData.detail === 'string'
-        ? errorData.detail
-        : `請求失敗 (${response.status})`
-    throw new ApiError(response.status, message)
+    throw new ApiError(response.status, extractMessage(response.status, errorData.detail))
   }
 
   if (response.status === 204) return undefined as T
