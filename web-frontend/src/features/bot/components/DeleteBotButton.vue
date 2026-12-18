@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onUnmounted, ref } from 'vue'
 import { Trash2 } from 'lucide-vue-next'
 import { botApi } from '../api'
 
@@ -14,15 +14,42 @@ const emit = defineEmits<{
   error: [message: string]
 }>()
 
+const CONFIRM_ARM_DELAY_MS = 300
+
 const isConfirming = ref(false)
 const isDeleting = ref(false)
+const isConfirmArmed = ref(false)
+let armTimer: ReturnType<typeof setTimeout> | null = null
+
+const clearArmTimer = () => {
+  if (armTimer !== null) {
+    clearTimeout(armTimer)
+    armTimer = null
+  }
+}
+
+const startConfirm = () => {
+  isConfirming.value = true
+  isConfirmArmed.value = false
+  clearArmTimer()
+  armTimer = setTimeout(() => {
+    isConfirmArmed.value = true
+    armTimer = null
+  }, CONFIRM_ARM_DELAY_MS)
+}
+
+const cancelConfirm = () => {
+  clearArmTimer()
+  isConfirming.value = false
+  isConfirmArmed.value = false
+}
 
 const handleConfirm = async () => {
-  if (isDeleting.value) return
+  if (isDeleting.value || !isConfirmArmed.value) return
   isDeleting.value = true
   try {
     await botApi.remove(props.botId)
-    isConfirming.value = false
+    cancelConfirm()
     emit('deleted', props.botId)
   } catch (err) {
     emit('error', err instanceof Error ? err.message : '刪除失敗，請稍後再試')
@@ -30,30 +57,27 @@ const handleConfirm = async () => {
     isDeleting.value = false
   }
 }
+
+onUnmounted(clearArmTimer)
 </script>
 
 <template>
   <div class="delete-action">
     <template v-if="isConfirming">
-      <span class="confirm-text">DELETE?</span>
-      <button type="button" class="confirm-btn" :disabled="isDeleting" @click="handleConfirm">
-        {{ isDeleting ? '...' : 'YES' }}
+      <button type="button" class="cancel-btn" :disabled="isDeleting" @click="cancelConfirm">
+        NO
       </button>
       <button
         type="button"
-        class="cancel-btn"
-        :disabled="isDeleting"
-        @click="isConfirming = false"
+        class="confirm-btn"
+        :disabled="isDeleting || !isConfirmArmed"
+        @click="handleConfirm"
       >
-        NO
+        {{ isDeleting ? '...' : 'YES' }}
       </button>
+      <span class="confirm-text">DELETE?</span>
     </template>
-    <button
-      v-else
-      type="button"
-      class="delete-btn"
-      @click="isConfirming = true"
-    >
+    <button v-else type="button" class="delete-btn" @click="startConfirm">
       <Trash2 :size="14" :stroke-width="1.75" />
       <span>DELETE</span>
     </button>
