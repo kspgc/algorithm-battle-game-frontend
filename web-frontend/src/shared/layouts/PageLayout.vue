@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-vue-next'
 
 interface Props {
   title: string
-  backTo?: string
+  backTo?: string | null
   backText?: string
   maxWidth?: string
 }
@@ -18,8 +18,8 @@ withDefaults(defineProps<Props>(), {
 <template>
   <main class="page-wrapper">
     <div class="page-container" :style="{ maxWidth }">
-      <header class="top-bar">
-        <RouterLink :to="backTo" class="nav-back">
+      <header class="top-bar" :class="{ 'no-back': backTo === null }">
+        <RouterLink v-if="backTo !== null" :to="backTo" class="nav-back">
           <ArrowLeft :size="16" :stroke-width="2" />
           <span>{{ backText }}</span>
         </RouterLink>
@@ -54,6 +54,10 @@ withDefaults(defineProps<Props>(), {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 2rem;
+}
+
+.top-bar.no-back {
+  justify-content: flex-end;
 }
 
 .nav-back {

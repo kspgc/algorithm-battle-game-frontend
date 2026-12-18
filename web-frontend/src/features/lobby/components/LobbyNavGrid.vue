@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { Bot, Swords } from 'lucide-vue-next'
+
+const navItems = [
+  {
+    to: '/matches',
+    label: 'MATCHES',
+    description: '建立對局、查看進行中與歷史對局',
+    icon: Swords,
+  },
+  {
+    to: '/bots',
+    label: 'MY BOTS',
+    description: '新增、編輯、刪除你的 Bot',
+    icon: Bot,
+  },
+]
+</script>
+
+<template>
+  <nav class="nav-grid" aria-label="Lobby navigation">
+    <RouterLink v-for="item in navItems" :key="item.to" :to="item.to" class="nav-card">
+      <component :is="item.icon" :size="22" :stroke-width="1.75" />
+      <span class="nav-label">{{ item.label }}</span>
+      <span class="nav-description">{{ item.description }}</span>
+    </RouterLink>
+  </nav>
+</template>
+
+<style scoped>
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-card:hover {
+  border-color: var(--text-primary);
+}
+
+.nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.nav-description {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+</style>

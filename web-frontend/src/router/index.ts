@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { homeRoutes } from '@/features/home/routes'
 import { authRoutes } from '@/features/auth/routes'
 import { userRoutes } from '@/features/user/routes'
+import { lobbyRoutes } from '@/features/lobby/routes'
 import { useAuthStore } from '@/shared/stores/auth'
 
 const router = createRouter({
@@ -10,6 +11,7 @@ const router = createRouter({
     ...homeRoutes,
     ...authRoutes,
     ...userRoutes,
+    ...lobbyRoutes,
   ],
 })
 
