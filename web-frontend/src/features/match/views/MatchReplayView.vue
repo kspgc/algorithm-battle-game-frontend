@@ -8,7 +8,7 @@ import BasePanel from '@/shared/components/BasePanel.vue'
 import BaseButton from '@/shared/components/BaseButton.vue'
 import StatusBanner from '@/shared/components/StatusBanner.vue'
 import PlayerCard from '../components/PlayerCard.vue'
-import ReplayPlayer from '../components/ReplayPlayer.vue'
+import GodotReplayFrame from '../components/GodotReplayFrame.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -76,7 +76,7 @@ onMounted(loadReplay)
       </BasePanel>
 
       <BasePanel title="REPLAY PLAYER">
-        <ReplayPlayer :replay="replay" />
+        <GodotReplayFrame :replay="replay" />
       </BasePanel>
     </template>
 
