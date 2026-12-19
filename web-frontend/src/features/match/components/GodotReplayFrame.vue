@@ -51,7 +51,8 @@ const sendLoad = () => {
   isFinished.value = false
   isPlaying.value = true
   currentGameNumber.value = null
-  postToGodot({ source: WEB_SOURCE, type: 'load', games: gameData.value })
+  const plainGames = JSON.parse(JSON.stringify(gameData.value))
+  postToGodot({ source: WEB_SOURCE, type: 'load', games: plainGames })
 }
 
 const restart = () => {
@@ -139,7 +140,6 @@ onUnmounted(() => {
           ref="iframeRef"
           :src="GODOT_IFRAME_SRC"
           title="Godot replay player"
-          allow="autoplay"
         />
       </div>
     </template>
