@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfqrqyevo45in"
-path="res://.godot/imported/盜賊b.png-b762167547ae8bd42e112348780f3a4b.ctex"
+uid="uid://dlw44tpsh0n3k"
+path="res://.godot/imported/pu_hook.png-6bb950cc61952f188571cce43f9e980a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/unit/盜賊b.png"
-dest_files=["res://.godot/imported/盜賊b.png-b762167547ae8bd42e112348780f3a4b.ctex"]
+source_file="res://asset/vfx/pu_hook.png"
+dest_files=["res://.godot/imported/pu_hook.png-6bb950cc61952f188571cce43f9e980a.ctex"]
 
 [params]
 

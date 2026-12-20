@@ -19,6 +19,15 @@ func move(pos_diff: Vector2i) -> void:
 	var tar_pos = Utils.grid_to_world_pos(board_pos)
 	var tween = create_tween()
 	tween.tween_property(self, "position", tar_pos, GameData.game_speed)
+
+func act_lunge(direct: Vector2i) -> void:
+	if direct == Vector2i.ZERO:
+		return
+	var origin = Utils.grid_to_world_pos(board_pos)
+	var offset = Vector2(direct.x, direct.y) * (GameData.GRIDWIDTH * 0.32)
+	var tween = create_tween()
+	tween.tween_property(self, "position", origin + offset, GameData.game_speed * 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position", origin, GameData.game_speed * 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	
 func hurt() -> void:
 	Health.hurt()
