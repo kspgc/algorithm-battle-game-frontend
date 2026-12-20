@@ -7,57 +7,57 @@ var replay_data: Dictionary = {
 	"init":{
 		"unit": {
 			"b": [
-				"雙子",
-				"盜賊",
-				"坦克"
+				"tw",
+				"th",
+				"ta"
 			],
 			"r": [
-				"槍兵",
-				"雙子",
-				"坦克"
+				"la",
+				"tw",
+				"ta"
 			]
 		}
 	},
 	"log":[
 		[
 			{
-				"unit": "雙子0b",
+				"unit": "tw0b",
 				"action": "move",
 				"direct": "right"
 			},
 			{
-				"unit": "坦克b",
+				"unit": "tab",
 				"action": "move",
 				"direct": "right"
 			},
 		],
 		[
 			{
-				"unit": "坦克b",
+				"unit": "tab",
 				"action": "move",
 				"direct": "up"
 			},
 			{
-				"unit": "坦克r",
+				"unit": "tar",
 				"action": "hurt",
 				"direct": null
 			},
 		],
 		[
 			{
-				"unit": "坦克b",
+				"unit": "tab",
 				"action": "move",
 				"direct": "down"
 			},
 			{
-				"unit": "雙子1r",
+				"unit": "tw1r",
 				"action": "die",
 				"direct": null
 			},
 		],
 		[
 			{
-				"unit": "坦克b",
+				"unit": "tab",
 				"action": "move",
 				"direct": "left"
 			},
