@@ -24,11 +24,10 @@ func act_lunge(direct: Vector2i) -> void:
 	if direct == Vector2i.ZERO:
 		return
 	var origin = Utils.grid_to_world_pos(board_pos)
-	var offset = Vector2(direct.x, direct.y) * (GameData.GRIDWIDTH * 0.2)
-	var half_duration = GameData.game_speed * 0.35
+	var offset = Vector2(direct.x, direct.y) * (GameData.GRIDWIDTH * 0.32)
 	var tween = create_tween()
-	tween.tween_property(self, "position", origin + offset, half_duration)
-	tween.tween_property(self, "position", origin, half_duration)
+	tween.tween_property(self, "position", origin + offset, GameData.game_speed * 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position", origin, GameData.game_speed * 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	
 func hurt() -> void:
 	Health.hurt()

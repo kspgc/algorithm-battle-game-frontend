@@ -36,8 +36,10 @@ func _do_action(action: Dictionary) -> void:
 	match action["action"]:
 		"move":
 			_do_move(action)
-		"attack", "pull":
+		"attack":
 			_do_directional_action(action)
+		"pull":
+			_do_pull(action)
 		"push":
 			_do_push(action)
 		"explosion":
@@ -70,6 +72,129 @@ func _do_directional_action(action: Dictionary) -> void:
 		return
 	var dir_vec: Vector2i = Utils.string_direct_to_vector2i(direct)
 	unit.act_lunge(dir_vec)
+	if action["action"] == "attack" and str(action["unit"]).begins_with("la_"):
+		_spawn_la_lance(unit.board_pos, dir_vec)
+
+func _spawn_la_lance(origin_grid: Vector2i, dir_vec: Vector2i) -> void:
+	if dir_vec == Vector2i.ZERO:
+		return
+	const LANCE_PATH := "res://asset/vfx/la_lance.png"
+	const SHADER_PATH := "res://asset/vfx/la_starlight.gdshader"
+	if not ResourceLoader.exists(LANCE_PATH):
+		push_warning("lance texture not found: " + LANCE_PATH)
+		return
+	var dir := Vector2(dir_vec.x, dir_vec.y)
+	var origin := Utils.grid_to_world_pos(origin_grid)
+
+	var sprite := Sprite2D.new()
+	sprite.texture = load(LANCE_PATH)
+	if ResourceLoader.exists(SHADER_PATH):
+		var mat := ShaderMaterial.new()
+		mat.shader = load(SHADER_PATH)
+		sprite.material = mat
+	# 圖片 300x300（朝上），尾端位於 (150,250)，offset 設 (0,-100) 讓旋轉中心對齊角色
+	sprite.offset = Vector2(0.0, -100.0)
+	sprite.rotation = dir.angle() + PI * 0.5
+	sprite.z_index = 4
+	sprite.position = origin - dir * 20.0
+	sprite.scale = Vector2(0.88, 0.76)
+	sprite.modulate.a = 0.0
+	add_child(sprite)
+
+	# 前刺 -> 短停 -> 較慢的柔和星光淡出
+	var thrust_time := GameData.game_speed * 0.20
+	var hold_time := GameData.game_speed * 0.15
+	var fade_time := GameData.game_speed * 0.95
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(sprite, "position", origin, thrust_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "scale", Vector2.ONE, thrust_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "modulate:a", 1.0, thrust_time * 0.65)
+	tween.set_parallel(false)
+	tween.tween_interval(hold_time)
+	tween.set_parallel(true)
+	tween.tween_property(sprite, "position", origin + dir * 12.0, fade_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "modulate:a", 0.0, fade_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.set_parallel(false)
+	tween.tween_callback(sprite.queue_free)
+
+func _do_pull(action: Dictionary) -> void:
+	var unit = _get_unit(action["unit"])
+	if unit == null:
+		return
+	var direct = action.get("direct")
+	if direct == null:
+		return
+	var dir_vec: Vector2i = Utils.string_direct_to_vector2i(direct)
+	_spawn_pull_hook(unit.board_pos, dir_vec)
+
+func _spawn_pull_hook(origin_grid: Vector2i, dir_vec: Vector2i) -> void:
+	if dir_vec == Vector2i.ZERO:
+		return
+	var dir := Vector2(dir_vec.x, dir_vec.y)
+	var origin := Utils.grid_to_world_pos(origin_grid)
+
+	# 預設伸出 2.5 格；若距離 2~3 格有目標單位，就精準勾到該單位中心
+	var reach_cells := 2.5
+	for dist in [2, 3]:
+		var dist_i: int = int(dist)
+		var check_grid: Vector2i = origin_grid + dir_vec * dist_i
+		if _has_unit_at(check_grid):
+			reach_cells = float(dist_i)
+			break
+	var start_pos := origin + dir * (GameData.GRIDWIDTH * 0.35)
+	var end_pos := origin + dir * (GameData.GRIDWIDTH * reach_cells)
+
+	var chain := Line2D.new()
+	chain.width = 7.0
+	chain.default_color = Color("#2F3D9E")
+	chain.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	chain.end_cap_mode = Line2D.LINE_CAP_ROUND
+	chain.z_index = 4
+	chain.add_point(origin)
+	chain.add_point(start_pos)
+	add_child(chain)
+
+	const HOOK_PATH := "res://asset/vfx/pu_hook.png"
+	var hook := Sprite2D.new()
+	if ResourceLoader.exists(HOOK_PATH):
+		hook.texture = load(HOOK_PATH)
+	hook.rotation = dir.angle()
+	hook.z_index = 5
+	hook.position = start_pos
+	add_child(hook)
+
+	var update_hook := func(pos: Vector2) -> void:
+		if is_instance_valid(hook):
+			hook.position = pos
+		if is_instance_valid(chain) and chain.get_point_count() >= 2:
+			chain.set_point_position(1, pos)
+
+	# 總長 0.80 * GameData.game_speed：伸出 -> 短停勾住 -> 往回拉 -> 清除
+	var out_time := GameData.game_speed * 0.22
+	var hold_time := GameData.game_speed * 0.10
+	var pull_time := GameData.game_speed * 0.48
+	var tween := create_tween()
+	tween.tween_method(update_hook, start_pos, end_pos, out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(hold_time)
+	tween.set_parallel(true)
+	tween.tween_method(update_hook, end_pos, start_pos, pull_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(hook, "modulate:a", 0.0, pull_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(chain, "modulate:a", 0.0, pull_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.set_parallel(false)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(hook):
+			hook.queue_free()
+		if is_instance_valid(chain):
+			chain.queue_free()
+	)
+
+func _has_unit_at(grid_pos: Vector2i) -> bool:
+	for child in get_children():
+		if child is Sprite2D and not child.is_queued_for_deletion() and child.has_method("move"):
+			if child.board_pos == grid_pos:
+				return true
+	return false
 
 func _do_push(action: Dictionary) -> void:
 	var unit = _get_unit(action["unit"])
