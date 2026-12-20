@@ -36,8 +36,10 @@ func _do_action(action: Dictionary) -> void:
 	match action["action"]:
 		"move":
 			_do_move(action)
-		"attack", "push", "pull":
+		"attack", "pull":
 			_do_directional_action(action)
+		"push":
+			_do_push(action)
 		"explosion":
 			_do_explosion_cast(action)
 		"explode":
@@ -68,6 +70,49 @@ func _do_directional_action(action: Dictionary) -> void:
 		return
 	var dir_vec: Vector2i = Utils.string_direct_to_vector2i(direct)
 	unit.act_lunge(dir_vec)
+
+func _do_push(action: Dictionary) -> void:
+	var unit = _get_unit(action["unit"])
+	if unit == null:
+		return
+	var direct = action.get("direct")
+	if direct == null:
+		return
+	var dir_vec: Vector2i = Utils.string_direct_to_vector2i(direct)
+	unit.act_lunge(dir_vec)
+	_spawn_push_wave(unit.board_pos, dir_vec)
+
+func _spawn_push_wave(origin_grid: Vector2i, dir_vec: Vector2i) -> void:
+	if dir_vec == Vector2i.ZERO:
+		return
+	var dir := Vector2(dir_vec.x, dir_vec.y)
+	var start_center := Utils.grid_to_world_pos(origin_grid) + dir * (GameData.GRIDWIDTH * 0.5)
+	var travel := dir * GameData.GRIDWIDTH
+	var bar_size := Vector2(8.0, GameData.GRIDWIDTH * 0.88) if dir_vec.x != 0 else Vector2(GameData.GRIDWIDTH * 0.88, 8.0)
+
+	# 1 條主波紋 + 3 條殘影，全部在單一 GameData.game_speed 時間框內跑完 1 格
+	var layer_count := 4
+	var step_delay := GameData.game_speed * 0.06
+	var move_duration := GameData.game_speed * 0.72
+	for i in range(layer_count):
+		var bar := ColorRect.new()
+		bar.size = bar_size
+		bar.z_index = 4
+		var alpha := 0.9 - float(i) * 0.2
+		bar.color = Color(1.0, 0.86, 0.35, alpha)
+		bar.position = start_center - bar_size * 0.5
+		add_child(bar)
+
+		var target_pos := start_center + travel - bar_size * 0.5
+		var delay := float(i) * step_delay
+		var tween := create_tween()
+		if delay > 0.0:
+			tween.tween_interval(delay)
+		tween.set_parallel(true)
+		tween.tween_property(bar, "position", target_pos, move_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(bar, "modulate:a", 0.0, move_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.set_parallel(false)
+		tween.tween_callback(bar.queue_free)
 
 func _do_explosion_cast(action: Dictionary) -> void:
 	var caster: String = action["unit"]

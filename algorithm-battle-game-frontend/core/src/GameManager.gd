@@ -4,65 +4,83 @@ extends Node
 @onready var unit_manager = $UnitManager
 
 var replay_data: Dictionary = {
-	"init":{
+	"init": {
 		"unit": {
 			"b": [
-				"tw",
 				"th",
+				"tw",
 				"ta"
 			],
 			"r": [
 				"la",
-				"tw",
-				"ta"
+				"pu",
+				"ma"
 			]
 		}
 	},
-	"log":[
+	"log": [
+		# Tick 1: th_b 與 ta_b 右移
 		[
-			{
-				"unit": "tw0_b",
-				"action": "move",
-				"direct": "right"
-			},
-			{
-				"unit": "ta_b",
-				"action": "move",
-				"direct": "right"
-			},
+			{"unit": "th_b", "action": "move", "direct": "right"},
+			{"unit": "ta_b", "action": "move", "direct": "right"},
 		],
+		# Tick 2: th_b 再右移一格；la_r 左移
 		[
-			{
-				"unit": "ta_b",
-				"action": "move",
-				"direct": "up"
-			},
-			{
-				"unit": "ta_r",
-				"action": "hurt",
-				"direct": null
-			},
+			{"unit": "th_b", "action": "move", "direct": "right"},
+			{"unit": "la_r", "action": "move", "direct": "left"},
 		],
+		# Tick 3: ta_b 向上推 tw0_b（垂直推人波紋特效）
 		[
-			{
-				"unit": "ta_b",
-				"action": "move",
-				"direct": "down"
-			},
-			{
-				"unit": "tw1_r",
-				"action": "die",
-				"direct": null
-			},
+			{"unit": "ta_b", "action": "push", "direct": "up"},
+			{"unit": "tw0_b", "action": "move", "direct": "up"},
 		],
+		# Tick 4: tw0_b 被推的第 2 格移動
 		[
-			{
-				"unit": "ta_b",
-				"action": "move",
-				"direct": "left"
-			},
+			{"unit": "tw0_b", "action": "move", "direct": "up"},
 		],
-	]
+		# Tick 5: ma_r 詠唱 explosion（顯示 3x3 預警框）
+		[
+			{"unit": "ma_r", "action": "explosion", "direct": null, "pos": {"X": 2, "Y": 2}},
+		],
+		# Tick 6: ta_b 向上補位；pu_r 左移
+		[
+			{"unit": "ta_b", "action": "move", "direct": "up"},
+			{"unit": "pu_r", "action": "move", "direct": "left"},
+		],
+		# Tick 7: ta_b 再向上貼到 th_b 身旁；la_r 攻擊示意
+		[
+			{"unit": "ta_b", "action": "move", "direct": "up"},
+			{"unit": "la_r", "action": "attack", "direct": "left"},
+		],
+		# Tick 8: ta_b 向右推 th_b（水平推人波紋特效）
+		[
+			{"unit": "ta_b", "action": "push", "direct": "right"},
+			{"unit": "th_b", "action": "move", "direct": "right"},
+		],
+		# Tick 9: th_b 被推的第 2 格移動；pu_r 拉人示意
+		[
+			{"unit": "th_b", "action": "move", "direct": "right"},
+			{"unit": "pu_r", "action": "pull", "direct": "left"},
+		],
+		# Tick 10: ma_r 引爆 (2,2)，範圍內 ta_b 受傷、tw0_b 死亡
+		[
+			{"unit": "ma_r", "action": "explode", "direct": null, "pos": {"X": 2, "Y": 2}},
+			{"unit": "ta_b", "action": "hurt", "direct": null},
+			{"unit": "tw0_b", "action": "die", "direct": null},
+		],
+		# Tick 11: ma_r 再次詠唱 explosion
+		[
+			{"unit": "ma_r", "action": "explosion", "direct": null, "pos": {"X": 5, "Y": 2}},
+		],
+		# Tick 12: ma_r 被打斷（移除預警框）
+		[
+			{"unit": "ma_r", "action": "cancel", "direct": null},
+		],
+	],
+	"result": {
+		"winner": "b",
+		"reason": "normal"
+	}
 }
 
 var _games: Array = []
