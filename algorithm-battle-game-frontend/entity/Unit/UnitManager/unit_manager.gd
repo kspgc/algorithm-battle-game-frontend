@@ -246,9 +246,13 @@ func _do_explosion_cast(action: Dictionary) -> void:
 		push_warning("explosion missing pos: " + str(action))
 		return
 	_remove_spell_marker(caster)
-	var marker = _create_area_marker(pos, Color(1.0, 0.35, 0.1, 0.25))
+	var marker = _create_area_marker(pos, Color(1.0, 0.35, 0.1, 0.24))
 	add_child(marker)
 	_spell_markers[caster] = marker
+	# 詠唱期間微幅呼吸閃爍，提示即將引爆
+	var pulse := marker.create_tween().set_loops()
+	pulse.tween_property(marker, "modulate:a", 0.45, GameData.game_speed * 0.5).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(marker, "modulate:a", 1.0, GameData.game_speed * 0.5).set_trans(Tween.TRANS_SINE)
 
 func _do_explode(action: Dictionary) -> void:
 	var caster: String = action["unit"]
@@ -256,11 +260,42 @@ func _do_explode(action: Dictionary) -> void:
 	var pos = _parse_pos(action.get("pos"))
 	if pos == null:
 		return
-	var flash = _create_area_marker(pos, Color(1.0, 0.55, 0.1, 0.6))
-	add_child(flash)
-	var tween = create_tween()
-	tween.tween_property(flash, "modulate:a", 0.0, GameData.game_speed)
-	tween.tween_callback(flash.queue_free)
+
+	const EXPLODE_SHADER := "res://asset/vfx/ma_explode.gdshader"
+	var blast := _create_area_marker(pos, Color.WHITE)
+	blast.z_index = 6
+	add_child(blast)
+
+	var duration := GameData.game_speed * 0.95
+	if ResourceLoader.exists(EXPLODE_SHADER):
+		var mat := ShaderMaterial.new()
+		mat.shader = load(EXPLODE_SHADER)
+		mat.set_shader_parameter("progress", 0.0)
+		blast.material = mat
+
+		var tween := create_tween()
+		tween.tween_method(func(val: float) -> void:
+			if is_instance_valid(mat):
+				mat.set_shader_parameter("progress", val)
+		, 0.0, 1.0, duration)
+		tween.tween_callback(blast.queue_free)
+	else:
+		blast.color = Color(1.0, 0.55, 0.1, 0.7)
+		var tween := create_tween()
+		tween.tween_property(blast, "modulate:a", 0.0, duration)
+		tween.tween_callback(blast.queue_free)
+
+	_shake_impact(7.0, GameData.game_speed * 0.35)
+
+func _shake_impact(strength: float, duration: float) -> void:
+	var steps := 5
+	var step_time := duration / float(steps)
+	var tween := create_tween()
+	for i in range(steps - 1):
+		var decay := 1.0 - float(i) / float(steps)
+		var offset := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength * decay
+		tween.tween_property(self, "position", offset, step_time)
+	tween.tween_property(self, "position", Vector2.ZERO, step_time)
 
 func _do_cancel(action: Dictionary) -> void:
 	_remove_spell_marker(action["unit"])
