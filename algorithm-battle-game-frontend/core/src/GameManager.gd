@@ -163,6 +163,14 @@ func _validate_games(games) -> bool:
 			for action in time_actions:
 				if not action is Dictionary:
 					return false
+				if action.has("pos") and action["pos"] != null:
+					var pos = action["pos"]
+					if not pos is Dictionary:
+						return false
+					var has_upper = pos.has("X") and pos.has("Y")
+					var has_lower = pos.has("x") and pos.has("y")
+					if not has_upper and not has_lower:
+						return false
 	return true
 
 func _start_playback(games: Array) -> void:
@@ -185,7 +193,10 @@ func _play_games(games: Array, token: int) -> void:
 		await unit_manager.start_replay()
 		if token != _play_token:
 			return
-		_post_to_parent({"source": "abg-godot", "type": "gameEnd", "gameNumber": game_number})
+		var end_payload := {"source": "abg-godot", "type": "gameEnd", "gameNumber": game_number}
+		if games[i].has("result") and games[i]["result"] is Dictionary:
+			end_payload["result"] = games[i]["result"]
+		_post_to_parent(end_payload)
 	if token != _play_token:
 		return
 	_post_to_parent({"source": "abg-godot", "type": "allFinished"})
