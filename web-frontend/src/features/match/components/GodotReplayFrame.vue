@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 import type { ReplayResponse } from '../api'
+import { normalizeGodotReplayData } from '../godotReplayAdapter'
 import BaseButton from '@/shared/components/BaseButton.vue'
 import StatusBanner from '@/shared/components/StatusBanner.vue'
 
@@ -26,14 +27,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
 const gameData = computed(() => {
-  return props.replay.games.map((game) => {
-    const frames = game.replay_frames
-    if (!Array.isArray(frames)) return null
-    const candidate = frames.find(
-      (frame) => isRecord(frame) && 'init' in frame && 'log' in frame
-    )
-    return candidate && isRecord(candidate) ? candidate : null
-  })
+  return props.replay.games.map((game) => normalizeGodotReplayData(game))
 })
 
 const hasValidReplayData = computed(() => {
