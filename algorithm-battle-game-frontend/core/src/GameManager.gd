@@ -5,7 +5,6 @@ extends Node
 
 var replay_data: Dictionary = {
 	"init":{
-		"first": "b",
 		"unit": {
 			"b": [
 				"雙子",
