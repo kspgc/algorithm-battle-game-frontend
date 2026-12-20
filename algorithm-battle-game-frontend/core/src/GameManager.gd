@@ -21,43 +21,43 @@ var replay_data: Dictionary = {
 	"log":[
 		[
 			{
-				"unit": "tw0b",
+				"unit": "tw0_b",
 				"action": "move",
 				"direct": "right"
 			},
 			{
-				"unit": "tab",
+				"unit": "ta_b",
 				"action": "move",
 				"direct": "right"
 			},
 		],
 		[
 			{
-				"unit": "tab",
+				"unit": "ta_b",
 				"action": "move",
 				"direct": "up"
 			},
 			{
-				"unit": "tar",
+				"unit": "ta_r",
 				"action": "hurt",
 				"direct": null
 			},
 		],
 		[
 			{
-				"unit": "tab",
+				"unit": "ta_b",
 				"action": "move",
 				"direct": "down"
 			},
 			{
-				"unit": "tw1r",
+				"unit": "tw1_r",
 				"action": "die",
 				"direct": null
 			},
 		],
 		[
 			{
-				"unit": "tab",
+				"unit": "ta_b",
 				"action": "move",
 				"direct": "left"
 			},
