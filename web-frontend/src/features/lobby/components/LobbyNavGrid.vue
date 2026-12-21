@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bot, Swords } from 'lucide-vue-next'
+import { BookOpen, Bot, Swords } from 'lucide-vue-next'
 
 const navItems = [
   {
@@ -13,6 +13,12 @@ const navItems = [
     label: 'MY BOTS',
     description: '新增、編輯、刪除你的 Bot',
     icon: Bot,
+  },
+  {
+    to: '/guide',
+    label: 'GUIDE',
+    description: '閱讀遊戲規則與 SDK 使用說明',
+    icon: BookOpen,
   },
 ]
 </script>
