@@ -31,6 +31,16 @@ const files = [
     label: 'abg.hpp',
     description: 'C++ SDK',
   },
+  {
+    name: 'localmatch.py',
+    label: 'localmatch.py',
+    description: 'Python 本機對戰執行器',
+  },
+  {
+    name: 'localmatch.md',
+    label: 'localmatch.md',
+    description: 'LocalMatch 操作說明',
+  },
 ]
 </script>
 
