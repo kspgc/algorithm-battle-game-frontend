@@ -34,7 +34,7 @@ const emit = defineEmits<{
 }>()
 
 const MAX_NAME_LENGTH = 50
-const MAX_CODE_BYTES = 65536
+const MAX_CODE_BYTES = 1024 * 1024
 
 const name = ref(props.initialName)
 const language = ref<Language>(props.initialLanguage)
@@ -68,7 +68,7 @@ const handleSubmit = () => {
     return
   }
   if (isCodeTooLarge.value) {
-    validationError.value = '程式碼超過 65536 bytes 上限'
+    validationError.value = `程式碼超過 ${MAX_CODE_BYTES} bytes 上限`
     return
   }
 
