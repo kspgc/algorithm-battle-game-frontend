@@ -7,13 +7,13 @@ const GITHUB_BASE = 'https://github.com/kspgc/algorithm-battle-game/blob/main/do
 
 const docs = [
   {
-    title: 'RULE.MD',
+    title: 'rule.md',
     description: '遊戲規則、地圖與座標、角色技能、Bot 通訊格式與 Replay JSON 格式。',
     url: `${GITHUB_BASE}/rule.md`,
     icon: BookOpen,
   },
   {
-    title: 'SDK.MD',
+    title: 'sdk.md',
     description: '三語言 SDK 使用說明：快速開始、通訊生命週期、API 對照與常見問題。',
     url: `${GITHUB_BASE}/sdk.md`,
     icon: FileText,

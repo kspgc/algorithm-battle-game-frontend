@@ -8,27 +8,27 @@ const baseUrl = import.meta.env.BASE_URL
 const files = [
   {
     name: 'rule.md',
-    label: 'RULE.MD',
+    label: 'rule.md',
     description: '遊戲規則與操作方式說明書',
   },
   {
     name: 'sdk.md',
-    label: 'SDK.MD',
+    label: 'sdk.md',
     description: 'Bot SDK 使用說明',
   },
   {
     name: 'abg.py',
-    label: 'ABG.PY',
+    label: 'abg.py',
     description: 'Python SDK',
   },
   {
     name: 'abg.js',
-    label: 'ABG.JS',
+    label: 'abg.js',
     description: 'JavaScript SDK',
   },
   {
     name: 'abg.hpp',
-    label: 'ABG.HPP',
+    label: 'abg.hpp',
     description: 'C++ SDK',
   },
 ]
@@ -36,7 +36,7 @@ const files = [
 
 <template>
   <PageLayout title="DOWNLOAD" max-width="780px">
-    <BasePanel title="SDK & DOCUMENTS">
+    <BasePanel title="SDK & Documents">
       <ul class="file-list">
         <li v-for="file in files" :key="file.name" class="file-row">
           <div class="file-info">
