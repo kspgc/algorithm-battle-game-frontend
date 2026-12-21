@@ -1,0 +1,124 @@
+<script setup lang="ts">
+import { Download } from 'lucide-vue-next'
+import PageLayout from '@/shared/layouts/PageLayout.vue'
+import BasePanel from '@/shared/components/BasePanel.vue'
+
+const baseUrl = import.meta.env.BASE_URL
+
+const files = [
+  {
+    name: 'rule.md',
+    label: 'RULE.MD',
+    description: '遊戲規則與操作方式說明書',
+  },
+  {
+    name: 'sdk.md',
+    label: 'SDK.MD',
+    description: 'Bot SDK 使用說明',
+  },
+  {
+    name: 'abg.py',
+    label: 'ABG.PY',
+    description: 'Python SDK',
+  },
+  {
+    name: 'abg.js',
+    label: 'ABG.JS',
+    description: 'JavaScript SDK',
+  },
+  {
+    name: 'abg.hpp',
+    label: 'ABG.HPP',
+    description: 'C++ SDK',
+  },
+]
+</script>
+
+<template>
+  <PageLayout title="DOWNLOAD" max-width="780px">
+    <BasePanel title="SDK & DOCUMENTS">
+      <ul class="file-list">
+        <li v-for="file in files" :key="file.name" class="file-row">
+          <div class="file-info">
+            <span class="file-label">{{ file.label }}</span>
+            <span class="file-description">{{ file.description }}</span>
+          </div>
+          <a
+            class="download-link"
+            :href="`${baseUrl}download/${file.name}`"
+            :download="file.name"
+          >
+            <Download :size="16" :stroke-width="2" />
+            <span>DOWNLOAD</span>
+          </a>
+        </li>
+      </ul>
+    </BasePanel>
+  </PageLayout>
+</template>
+
+<style scoped>
+.file-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.file-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.file-row:first-child {
+  padding-top: 0;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.file-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.file-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease;
+}
+
+.download-link:hover {
+  border-color: var(--text-primary);
+}
+</style>
