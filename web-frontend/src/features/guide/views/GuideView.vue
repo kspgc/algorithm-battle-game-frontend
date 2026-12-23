@@ -7,6 +7,18 @@ const GITHUB_BASE = 'https://github.com/kspgc/algorithm-battle-game/blob/main/do
 
 const docs = [
   {
+    title: 'tutorial.md',
+    description: 'Bot 開發新手教學：5 分鐘上手流程、Python / JavaScript / C++ 完整範本與安全結構化除錯 Log 寫法。',
+    url: `${GITHUB_BASE}/tutorial.md`,
+    icon: BookOpen,
+  },
+  {
+    title: '角色介紹.md',
+    description: '全部 6 種角色的圖示、技能範圍、前端實機技能動畫展示與實戰陣容建議。',
+    url: `${GITHUB_BASE}/${encodeURIComponent('角色介紹.md')}`,
+    icon: BookOpen,
+  },
+  {
     title: 'rule.md',
     description: '遊戲規則、地圖與座標、角色技能、Bot 通訊格式與 Replay JSON 格式。',
     url: `${GITHUB_BASE}/rule.md`,

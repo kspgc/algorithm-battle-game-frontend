@@ -7,6 +7,16 @@ const baseUrl = import.meta.env.BASE_URL
 
 const files = [
   {
+    name: 'tutorial.md',
+    label: 'tutorial.md',
+    description: 'Bot 開發新手教學（含三語言除錯 Log 指南）',
+  },
+  {
+    name: '角色介紹.md',
+    label: '角色介紹.md',
+    description: '全角色圖鑑、技能機制與動畫介紹',
+  },
+  {
     name: 'rule.md',
     label: 'rule.md',
     description: '遊戲規則與操作方式說明書',
