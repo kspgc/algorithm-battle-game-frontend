@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { botApi, type BotSummary, type PresetBotSummary } from '@/features/bot/api'
+import { botApi, type BotSummary } from '@/features/bot/api'
+import { PRESET_BOTS, type PresetBotSummary } from '@/features/bot/presets'
 import { matchApi, type MatchCreateRequest } from '../api'
 import PageLayout from '@/shared/layouts/PageLayout.vue'
 import BasePanel from '@/shared/components/BasePanel.vue'
@@ -19,25 +20,15 @@ const loadError = ref('')
 const submitError = ref('')
 
 const loadBots = async () => {
-  const [botResult, presetResult] = await Promise.allSettled([
-    botApi.list({ limit: 100, offset: 0 }),
-    botApi.listPresets(),
-  ])
-
-  if (botResult.status === 'fulfilled') {
-    bots.value = botResult.value.items
-  } else {
-    const err = botResult.reason
+  presetBots.value = PRESET_BOTS
+  try {
+    const botRes = await botApi.list({ limit: 100, offset: 0 })
+    bots.value = botRes.items
+  } catch (err) {
     loadError.value = err instanceof Error ? err.message : '載入 Bot 列表失敗，請稍後再試'
+  } finally {
+    isLoadingBots.value = false
   }
-
-  if (presetResult.status === 'fulfilled') {
-    presetBots.value = presetResult.value.items
-  } else {
-    presetBots.value = []
-  }
-
-  isLoadingBots.value = false
 }
 
 const handleSubmit = async (payload: MatchCreateRequest) => {
