@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { BotSummary } from '@/features/bot/api'
+import type { BotSummary, PresetBotSummary } from '@/features/bot/api'
 import type { MatchCreateRequest } from '../api'
 import BaseForm from '@/shared/components/BaseForm.vue'
 import BaseSelect from '@/shared/components/BaseSelect.vue'
@@ -8,11 +8,13 @@ import BaseInput from '@/shared/components/BaseInput.vue'
 
 interface Props {
   bots: BotSummary[]
+  presetBots?: PresetBotSummary[]
   loading?: boolean
   errorMessage?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  presetBots: () => [],
   loading: false,
   errorMessage: '',
 })
@@ -34,6 +36,10 @@ const botOptions = computed(() => [
   ...props.bots.map((bot) => ({
     value: String(bot.id),
     label: `${bot.name} (#${bot.id})`,
+  })),
+  ...props.presetBots.map((preset) => ({
+    value: String(preset.id),
+    label: `[預設] ${preset.name}`,
   })),
 ])
 

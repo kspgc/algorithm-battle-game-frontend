@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { botApi, type BotSummary } from '@/features/bot/api'
+import { botApi, type BotSummary, type PresetBotSummary } from '@/features/bot/api'
 import { matchApi, type MatchCreateRequest } from '../api'
 import PageLayout from '@/shared/layouts/PageLayout.vue'
 import BasePanel from '@/shared/components/BasePanel.vue'
@@ -12,6 +12,7 @@ import MatchCreateForm from '../components/MatchCreateForm.vue'
 const router = useRouter()
 
 const bots = ref<BotSummary[]>([])
+const presetBots = ref<PresetBotSummary[]>([])
 const isLoadingBots = ref(true)
 const isSubmitting = ref(false)
 const loadError = ref('')
@@ -19,8 +20,12 @@ const submitError = ref('')
 
 const loadBots = async () => {
   try {
-    const res = await botApi.list({ limit: 100, offset: 0 })
-    bots.value = res.items
+    const [botRes, presetRes] = await Promise.all([
+      botApi.list({ limit: 100, offset: 0 }),
+      botApi.listPresets(),
+    ])
+    bots.value = botRes.items
+    presetBots.value = presetRes.items
   } catch (err) {
     loadError.value = err instanceof Error ? err.message : '載入 Bot 列表失敗，請稍後再試'
   } finally {
@@ -56,7 +61,7 @@ onMounted(loadBots)
     <template v-else>
       <StatusBanner type="error" :message="loadError" />
 
-      <BasePanel v-if="bots.length === 0" title="NO BOTS AVAILABLE">
+      <BasePanel v-if="bots.length === 0 && presetBots.length === 0" title="NO BOTS AVAILABLE">
         <p class="empty-description">你需要先建立至少一個 Bot 才能開始對局。</p>
         <BaseButton @click="goCreateBot">CREATE BOT</BaseButton>
       </BasePanel>
@@ -64,6 +69,7 @@ onMounted(loadBots)
       <BasePanel v-else title="MATCH CONFIG">
         <MatchCreateForm
           :bots="bots"
+          :preset-bots="presetBots"
           :loading="isSubmitting"
           :error-message="submitError"
           @submit="handleSubmit"
