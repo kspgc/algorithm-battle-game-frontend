@@ -1,4 +1,4 @@
-:80 {
+http://laxria.asuscomm.com:8081 {
     encode gzip
 
     header {
