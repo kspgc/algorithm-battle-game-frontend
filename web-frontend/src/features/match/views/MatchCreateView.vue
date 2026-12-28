@@ -19,18 +19,25 @@ const loadError = ref('')
 const submitError = ref('')
 
 const loadBots = async () => {
-  try {
-    const [botRes, presetRes] = await Promise.all([
-      botApi.list({ limit: 100, offset: 0 }),
-      botApi.listPresets(),
-    ])
-    bots.value = botRes.items
-    presetBots.value = presetRes.items
-  } catch (err) {
+  const [botResult, presetResult] = await Promise.allSettled([
+    botApi.list({ limit: 100, offset: 0 }),
+    botApi.listPresets(),
+  ])
+
+  if (botResult.status === 'fulfilled') {
+    bots.value = botResult.value.items
+  } else {
+    const err = botResult.reason
     loadError.value = err instanceof Error ? err.message : '載入 Bot 列表失敗，請稍後再試'
-  } finally {
-    isLoadingBots.value = false
   }
+
+  if (presetResult.status === 'fulfilled') {
+    presetBots.value = presetResult.value.items
+  } else {
+    presetBots.value = []
+  }
+
+  isLoadingBots.value = false
 }
 
 const handleSubmit = async (payload: MatchCreateRequest) => {
