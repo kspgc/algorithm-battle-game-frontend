@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { BotSummary, PresetBotSummary } from '@/features/bot/api'
+import type { BotSummary } from '@/features/bot/api'
+import type { PresetBotSummary } from '@/features/bot/presets'
 import type { MatchCreateRequest } from '../api'
 import BaseForm from '@/shared/components/BaseForm.vue'
 import BaseSelect from '@/shared/components/BaseSelect.vue'
