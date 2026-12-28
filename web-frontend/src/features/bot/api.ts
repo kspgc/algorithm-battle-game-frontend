@@ -19,6 +19,16 @@ export interface BotListResponse {
   total: number
 }
 
+export interface PresetBotSummary {
+  id: number
+  name: string
+  language: Language
+}
+
+export interface PresetBotListResponse {
+  items: PresetBotSummary[]
+}
+
 export interface BotCreateRequest {
   name: string
   language: Language
@@ -39,6 +49,9 @@ export const botApi = {
     if (params.offset !== undefined) query.set('offset', String(params.offset))
     const suffix = query.toString() ? `?${query.toString()}` : ''
     return http<BotListResponse>(`/bots${suffix}`, { method: 'GET' })
+  },
+  listPresets() {
+    return http<PresetBotListResponse>('/bots/presets', { method: 'GET' })
   },
   create(payload: BotCreateRequest) {
     return http<BotResponse>('/bots', {
