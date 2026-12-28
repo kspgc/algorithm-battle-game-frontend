@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, Bot, Download, Swords } from 'lucide-vue-next'
+import { BookOpen, Bot, Download, Swords, Trophy } from 'lucide-vue-next'
 
 const navItems = [
   {
@@ -7,6 +7,12 @@ const navItems = [
     label: 'MATCHES',
     description: '建立對局、查看進行中與歷史對局',
     icon: Swords,
+  },
+  {
+    to: '/challenge',
+    label: 'CHALLENGE',
+    description: '進入挑戰區，與公開分享的 Bot 對戰',
+    icon: Trophy,
   },
   {
     to: '/bots',
