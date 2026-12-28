@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Plus } from 'lucide-vue-next'
 import { botApi, type BotSummary } from '../api'
+import { challengeApi, type SharedBot } from '@/features/challenge/api'
 import PageLayout from '@/shared/layouts/PageLayout.vue'
 import BaseButton from '@/shared/components/BaseButton.vue'
 import BasePanel from '@/shared/components/BasePanel.vue'
@@ -16,6 +17,7 @@ const router = useRouter()
 
 const bots = ref<BotSummary[]>([])
 const total = ref(0)
+const sharedIdByBotId = ref<Record<number, number>>({})
 const isLoading = ref(true)
 const isLoadingMore = ref(false)
 const errorMessage = ref('')
@@ -59,8 +61,32 @@ const handleDeleteError = (message: string) => {
   errorMessage.value = message
 }
 
+const loadMyShares = async () => {
+  try {
+    const res = await challengeApi.list({ mine: true, limit: 100, offset: 0 })
+    sharedIdByBotId.value = Object.fromEntries(
+      res.items.map((shared) => [shared.bot_id, shared.id])
+    )
+  } catch {
+    // 讀取發佈狀態失敗時仍可使用 Bot 列表，發佈按鈕會以未發佈狀態顯示
+  }
+}
+
+const handlePublished = (shared: SharedBot) => {
+  sharedIdByBotId.value = {
+    ...sharedIdByBotId.value,
+    [shared.bot_id]: shared.id,
+  }
+}
+
+const handleUnpublished = (botId: number) => {
+  const next = { ...sharedIdByBotId.value }
+  delete next[botId]
+  sharedIdByBotId.value = next
+}
+
 onMounted(async () => {
-  await loadBots(0)
+  await Promise.all([loadBots(0), loadMyShares()])
   isLoading.value = false
 })
 </script>
@@ -97,7 +123,10 @@ onMounted(async () => {
             v-for="bot in bots"
             :key="bot.id"
             :bot="bot"
+            :shared-id="sharedIdByBotId[bot.id] ?? null"
             @deleted="handleDeleted"
+            @published="handlePublished"
+            @unpublished="handleUnpublished"
             @error="handleDeleteError"
           />
         </div>

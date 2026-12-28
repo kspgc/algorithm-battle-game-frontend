@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import type { BotSummary } from '../api'
+import type { SharedBot } from '@/features/challenge/api'
 import { formatLanguage, isLanguageAvailable } from '../languages'
 import DeleteBotButton from './DeleteBotButton.vue'
+import PublishSharedButton from './PublishSharedButton.vue'
 
 defineProps<{
   bot: BotSummary
+  sharedId?: number | null
 }>()
 
 const emit = defineEmits<{
   deleted: [botId: number]
+  published: [shared: SharedBot]
+  unpublished: [botId: number]
   error: [message: string]
 }>()
 </script>
@@ -31,6 +36,13 @@ const emit = defineEmits<{
     </div>
 
     <div class="bot-actions">
+      <PublishSharedButton
+        :bot-id="bot.id"
+        :shared-id="sharedId ?? null"
+        @published="emit('published', $event)"
+        @unpublished="emit('unpublished', $event)"
+        @error="emit('error', $event)"
+      />
       <RouterLink :to="`/bots/${bot.id}/edit`" class="edit-link">EDIT</RouterLink>
       <DeleteBotButton
         :bot-id="bot.id"
