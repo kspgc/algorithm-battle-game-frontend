@@ -5,6 +5,7 @@ import { userRoutes } from '@/features/user/routes'
 import { lobbyRoutes } from '@/features/lobby/routes'
 import { botRoutes } from '@/features/bot/routes'
 import { matchRoutes } from '@/features/match/routes'
+import { challengeRoutes } from '@/features/challenge/routes'
 import { guideRoutes } from '@/features/guide/routes'
 import { downloadRoutes } from '@/features/download/routes'
 import { useAuthStore } from '@/shared/stores/auth'
@@ -18,6 +19,7 @@ const router = createRouter({
     ...lobbyRoutes,
     ...botRoutes,
     ...matchRoutes,
+    ...challengeRoutes,
     ...guideRoutes,
     ...downloadRoutes,
   ],
