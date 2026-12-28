@@ -6,7 +6,9 @@ export interface PresetBotSummary {
   language: Language
 }
 
-// TODO: 由同學填充預設 Bot 清單。
-// 注意：目前後端尚未實作對應的 preset Bot 解析與使用權限，
-// id 需與後端可辨識的預設 Bot 對應後才能實際建立對局。
-export const PRESET_BOTS: PresetBotSummary[] = []
+// 與後端 battle-platform-service/app/core/preset_bots.py 的虛擬 ID 對應
+export const PRESET_BOTS: PresetBotSummary[] = [
+  { id: -1, name: 'Easy', language: 'python' },
+  { id: -2, name: 'Normal', language: 'python' },
+  { id: -3, name: 'Hard', language: 'python' },
+]
