@@ -9,7 +9,7 @@ const files = [
   {
     name: 'tutorial.md',
     label: 'tutorial.md',
-    description: 'Bot 開發新手教學（含三語言除錯 Log 指南）',
+    description: 'Bot 開發新手教學（含多語言除錯 Log 指南）',
   },
   {
     name: '角色介紹.md',
@@ -42,9 +42,24 @@ const files = [
     description: 'C++ SDK',
   },
   {
+    name: 'abg.rs',
+    label: 'abg.rs',
+    description: 'Rust SDK',
+  },
+  {
     name: 'localmatch.py',
     label: 'localmatch.py',
     description: 'Python 本機對戰執行器',
+  },
+  {
+    name: 'localmatch.rs',
+    label: 'localmatch.rs',
+    description: 'Rust 本機對戰執行器',
+  },
+  {
+    name: 'localmatch.cpp',
+    label: 'localmatch.cpp',
+    description: 'C++ 本機對戰執行器',
   },
   {
     name: 'localmatch.md',
