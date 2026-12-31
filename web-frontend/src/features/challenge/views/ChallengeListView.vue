@@ -43,6 +43,7 @@ const languageOptions = [
   { value: 'python', label: 'PYTHON' },
   { value: 'cpp', label: 'C++' },
   { value: 'javascript', label: 'JAVASCRIPT' },
+  { value: 'rust', label: 'RUST' },
 ]
 
 const sortOptions = [
