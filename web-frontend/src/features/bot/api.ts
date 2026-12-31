@@ -1,6 +1,6 @@
 import { http } from '@/shared/api/http'
 
-export type Language = 'python' | 'cpp' | 'javascript' | 'typescript'
+export type Language = 'python' | 'cpp' | 'javascript' | 'rust' | 'typescript'
 
 export interface BotSummary {
   id: number
