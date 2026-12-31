@@ -12,6 +12,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { value: 'python', label: 'PYTHON', available: true },
   { value: 'cpp', label: 'C++', available: true },
   { value: 'javascript', label: 'JAVASCRIPT', available: true },
+  { value: 'rust', label: 'RUST', available: true },
   { value: 'typescript', label: 'TYPESCRIPT', available: false, note: 'COMING SOON' },
 ]
 
